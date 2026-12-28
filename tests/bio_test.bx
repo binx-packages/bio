@@ -18,7 +18,7 @@ fn fasta_error(path: String) -> String {
 // ------------------------------------------------------------ FASTQ
 
 fn test_reads_every_fastq_read() {
-  let reads = bio.read_fastq("testdata/reads.fastq") ?? []
+  let reads = bio.read_fastq("tests/data/reads.fastq") ?? []
   assert_eq(reads.len(), 3)
   assert_eq(reads[0].name, "read1 sample=montreal-1")
   assert_eq(reads[0].id(), "read1")
@@ -31,8 +31,8 @@ fn test_reads_every_fastq_read() {
 }
 
 fn test_reads_gzip_the_same_way() {
-  let plain = bio.read_fastq("testdata/reads.fastq") ?? []
-  let packed = bio.read_fastq("testdata/reads.fastq.gz") ?? []
+  let plain = bio.read_fastq("tests/data/reads.fastq") ?? []
+  let packed = bio.read_fastq("tests/data/reads.fastq.gz") ?? []
   assert_eq(packed.len(), plain.len())
   for i in 0..plain.len() {
     assert_eq(packed[i].name, plain[i].name)
@@ -59,28 +59,28 @@ fn count_streamed(path: String) -> Int! {
 }
 
 fn test_reads_one_at_a_time() {
-  assert_eq(count_streamed("testdata/reads.fastq") ?? -1, 3022)
+  assert_eq(count_streamed("tests/data/reads.fastq") ?? -1, 3022)
 }
 
 fn test_says_what_is_wrong_with_a_fastq_file() {
-  assert_eq(fastq_error("testdata/no_at.fastq"), "not a FASTQ read: a read starts with `@`, but this line starts with byte 114")
-  assert_eq(fastq_error("testdata/no_plus.fastq"), "FASTQ read `read1`: the line after the bases must start with `+`")
-  assert_eq(fastq_error("testdata/empty_plus.fastq"), "FASTQ read `read1`: the line after the bases must start with `+`")
-  assert_eq(fastq_error("testdata/short_qual.fastq"), "FASTQ read `read1` has 4 bases but 3 qualities")
-  assert_eq(fastq_error("testdata/cut_after_name.fastq"), "FASTQ read `read1` ends after its name: the bases are missing")
-  assert_eq(fastq_error("testdata/cut_after_bases.fastq"), "FASTQ read `read1` ends after its bases: the `+` line is missing")
-  assert_eq(fastq_error("testdata/cut_before_qual.fastq"), "FASTQ read `read1` ends before its qualities")
+  assert_eq(fastq_error("tests/data/no_at.fastq"), "not a FASTQ read: a read starts with `@`, but this line starts with byte 114")
+  assert_eq(fastq_error("tests/data/no_plus.fastq"), "FASTQ read `read1`: the line after the bases must start with `+`")
+  assert_eq(fastq_error("tests/data/empty_plus.fastq"), "FASTQ read `read1`: the line after the bases must start with `+`")
+  assert_eq(fastq_error("tests/data/short_qual.fastq"), "FASTQ read `read1` has 4 bases but 3 qualities")
+  assert_eq(fastq_error("tests/data/cut_after_name.fastq"), "FASTQ read `read1` ends after its name: the bases are missing")
+  assert_eq(fastq_error("tests/data/cut_after_bases.fastq"), "FASTQ read `read1` ends after its bases: the `+` line is missing")
+  assert_eq(fastq_error("tests/data/cut_before_qual.fastq"), "FASTQ read `read1` ends before its qualities")
 }
 
 fn test_a_missing_file_is_an_error() {
-  assert_eq(fastq_error("testdata/nowhere.fastq"), "could not open \"testdata/nowhere.fastq\": no such file or folder")
-  assert_eq(fasta_error("testdata/nowhere.fasta"), "could not open \"testdata/nowhere.fasta\": no such file or folder")
+  assert_eq(fastq_error("tests/data/nowhere.fastq"), "could not open \"tests/data/nowhere.fastq\": no such file or folder")
+  assert_eq(fasta_error("tests/data/nowhere.fasta"), "could not open \"tests/data/nowhere.fasta\": no such file or folder")
 }
 
 // ------------------------------------------------------------ FASTA
 
 fn test_reads_fasta_over_several_lines() {
-  let seqs = bio.read_fasta("testdata/genome.fasta") ?? []
+  let seqs = bio.read_fasta("tests/data/genome.fasta") ?? []
   assert_eq(seqs.len(), 3)
   assert_eq(seqs[0].name, "chr1 Montreal test")
   assert_eq(seqs[0].id(), "chr1")
@@ -92,7 +92,7 @@ fn test_reads_fasta_over_several_lines() {
 }
 
 fn test_fasta_needs_a_name_first() {
-  assert_eq(fasta_error("testdata/headless.fasta"), "not a FASTA file: the first sequence has no `>name` line before it")
+  assert_eq(fasta_error("tests/data/headless.fasta"), "not a FASTA file: the first sequence has no `>name` line before it")
 }
 
 // ------------------------------------------------------------ sequences

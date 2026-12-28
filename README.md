@@ -74,7 +74,7 @@ The package version reads each sequence three times (GC, quality, k-mers) and ma
 binx test --coverage
 ```
 
-Every function, and every error, is tested: 100% of `bio.bx` runs in the tests. The files they read are in `testdata/`.
+Every function, and every error, is tested: 100% of `bio.bx` runs in the tests. The files they read are in `tests/data/`.
 
 ## License
 
